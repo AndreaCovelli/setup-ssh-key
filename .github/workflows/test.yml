@@ -40,7 +40,7 @@ jobs:
             .github/workflows/**
           setup-task: setup
           cache-path: |
-            ~/go/pkg/mod
+            ~/go/pkg/mod/cache/download
             ~/.cache/go-build
           cache-key-files: |
             go.sum

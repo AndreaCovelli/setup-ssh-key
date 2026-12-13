@@ -15,9 +15,9 @@ description = "Build the setup-ssh-key binary"
 run = "go build -trimpath ."
 
 [tasks.setup]
-description = "Download Go modules and compile the tests, filling the Go caches CI saves"
+description = "Download the modules the checks need and compile the tests, filling the Go caches CI saves"
 run = [
-  "go mod download",
+  "go mod tidy -diff",
   "go test -race -run '^$' ./...",
 ]
 

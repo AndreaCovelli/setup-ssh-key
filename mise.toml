@@ -12,13 +12,14 @@ staticcheck = "2026.2.2"
 
 [tasks.build]
 description = "Build the setup-ssh-key binary"
-run = "go build -trimpath ."
+run = "go build ."
 
 [tasks.setup]
-description = "Download the modules the checks need and compile the tests, filling the Go caches CI saves"
+description = "Download the modules the checks need and compile the code, filling the Go caches CI saves"
 run = [
   "go mod tidy -diff",
   "go test -race -run '^$' ./...",
+  "go vet ./...",
 ]
 
 [tasks.test]
